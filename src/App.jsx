@@ -13,6 +13,7 @@ import Faq from './components/Faq'
 import FinalCTA from './components/FinalCTA'
 import LeadForm from './components/LeadForm'
 import Footer from './components/Footer'
+import ChristmasModal from './christmas/ChristmasModal'
 
 export default function App() {
   useEffect(() => subscribeScrollDepth50(), [])
@@ -52,6 +53,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <ChristmasModal />
     </div>
   )
 }

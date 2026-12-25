@@ -1,0 +1,199 @@
+/* Modal navideño. La media query vertical debe coincidir con PORTRAIT_QUERY en treeScene.js. */
+.xmas-dialog {
+  width: min(980px, calc(100vw - 48px));
+  height: min(640px, calc(100vh - 48px));
+  height: min(640px, calc(100dvh - 48px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #04201f;
+  color: #fff;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  animation: modal-pop 0.45s var(--ease-out);
+}
+
+.xmas-dialog::backdrop {
+  background: rgba(2, 8, 14, 0.7);
+  backdrop-filter: blur(6px);
+}
+
+.xmas-card {
+  position: relative;
+  height: 100%;
+}
+
+.xmas-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.xmas-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.xmas-copy {
+  position: absolute;
+  left: 48px;
+  bottom: calc(50% - 60px);
+  width: 36%;
+  pointer-events: none;
+}
+
+.xmas-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.xmas-brand img {
+  /* El archivo del logo trae mucho margen transparente. */
+  width: 64px;
+  height: 64px;
+  margin: -14px -16px -14px -22px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.xmas-copy h2 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4.6vw, 50px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+#xmas-message {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #d6e8e6;
+}
+
+.xmas-continue {
+  position: absolute;
+  left: 48px;
+  top: calc(50% + 88px);
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--blue-900);
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.xmas-continue:hover {
+  background: #dcebff;
+}
+
+.xmas-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(2, 18, 20, 0.6);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.xmas-close:hover {
+  background: rgba(2, 18, 20, 0.9);
+}
+
+.xmas-continue:focus-visible,
+.xmas-close:focus-visible {
+  outline: 3px solid #ffd27a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .xmas-dialog {
+    width: calc(100vw - 28px);
+    height: min(700px, calc(100vh - 88px));
+    height: min(700px, calc(100dvh - 88px));
+  }
+
+  .xmas-copy {
+    top: 22px;
+    bottom: auto;
+    left: 22px;
+    right: 22px;
+    width: auto;
+  }
+
+  .xmas-brand {
+    margin-bottom: 14px;
+    min-height: 32px;
+    font-size: 16px;
+  }
+
+  .xmas-copy h2 {
+    margin-bottom: 8px;
+    font-size: clamp(26px, 8.4vw, 34px);
+  }
+
+  #xmas-message {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .xmas-continue {
+    top: auto;
+    bottom: 18px;
+    left: 22px;
+    right: 22px;
+  }
+}
+
+/* Celular acostado */
+@media (max-height: 460px) and (orientation: landscape) {
+  .xmas-dialog {
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+  }
+
+  .xmas-copy,
+  .xmas-continue {
+    left: 28px;
+  }
+
+  .xmas-copy {
+    bottom: 84px;
+  }
+
+  .xmas-brand {
+    margin-bottom: 8px;
+  }
+
+  .xmas-copy h2 {
+    margin-bottom: 6px;
+    font-size: 28px;
+  }
+
+  #xmas-message {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .xmas-continue {
+    top: auto;
+    bottom: 22px;
+  }
+}

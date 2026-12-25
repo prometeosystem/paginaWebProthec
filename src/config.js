@@ -18,3 +18,9 @@ export const CONTACT = {
   phoneHref: 'tel:+527772097203',
   coverage: 'Atendemos en línea a todo México'
 }
+
+/**
+ * Modal con el árbol de Navidad: deja de aparecer solo al llegar esta fecha (después del
+ * Día de Reyes, hora del centro de México). Para apagarlo antes, poner null.
+ */
+export const CHRISTMAS_MODAL_END = '2027-01-07T00:00:00-06:00'
